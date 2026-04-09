@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Tutor — Buddy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css?v=3"/><body>
+
+  <!-- ── SIDEBAR ─────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Mamlesh's  AI Tutor</span>
+      </div>
+      <button class="new-chat-btn" onclick="startNewChat()">+ New Chat</button>
+    </div>
+
+    <div class="sidebar-section-label">Recent Chats</div>
+
+    <div class="sessions-list" id="sessionsList">
+      <!-- Sessions loaded here by JS -->
+    </div>
+
+  </aside>
+
+  <!-- ── MAIN AREA ───────────────────────────────────── -->
+  <div class="main-wrap">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+      <span class="topbar-title" id="topbarTitle">Ask Buddy Anything 😄</span>
+    </header>
+
+    <!-- Chat messages area -->
+    <div class="chat-area" id="chatArea">
+
+      <!-- Welcome screen -->
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-icon">✦</div>
+        <h1 class="welcome-title">Hey there! I'm Buddy 😄</h1>
+        <p class="welcome-sub">Your personal AI tutor. Ask me anything — math, coding, science, history… I got you bro! 🔥</p>
+        <div class="suggestion-chips">
+          <button class="chip" onclick="useChip('Explain OOPs in Java')">Explain OOPs in Java</button>
+          <button class="chip" onclick="useChip('What is recursion?')">What is recursion?</button>
+          <button class="chip" onclick="useChip('Solve 2x + 5 = 15')">Solve 2x + 5 = 15</button>
+          <button class="chip" onclick="useChip('Explain photosynthesis')">Explain photosynthesis</button>
+        </div>
+      </div>
+
+      <!-- Messages go here -->
+      <div class="messages-container" id="messagesContainer"></div>
+
+    </div>
+
+    <!-- Input area at bottom -->
+    <div class="input-area">
+      <div class="input-box-wrap">
+        <textarea
+          id="questionInput"
+          class="question-input"
+          placeholder="Ask Buddy anything… (Ctrl+Enter to send)"
+          rows="1"
+          oninput="autoResize(this)"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" onclick="askQuestion()">
+          <span id="sendIcon">↑</span>
+        </button>
+      </div>
+      <p class="input-hint">Buddy can make mistakes. Use it as a learning tool 😊</p>
+    </div>
+
+  </div>
+
+<script src="/static/script.js?v=3"></script>
+</body>
+</html>
